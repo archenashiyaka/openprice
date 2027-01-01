@@ -182,7 +182,7 @@ for (const tf of Object.keys(OT.TF_SECS)) all[tf] = await be.candles({ symbol: 1
 console.log('     candles for 8 timeframes in', Date.now() - t0, 'ms;', Object.entries(all).map(([k, v]) => `${k}:${v.candles.length}`).join(' '));
 assert.ok(all['4h'].candles.length >= 150, '4h has history');
 assert.ok(all['1d'].candles.length >= 500, '1d has history');
-assert.ok(all['1w'].candles.length >= 100, '1w has history');
+assert.ok(all['1w'].candles.length >= 500, '1w has a full run of weekly candles');
 const d = all['1d'].candles, m1 = all['1m'].candles;
 assert.ok(Math.abs(d[d.length - 1].c - m1[m1.length - 1].c) < 1e-9, 'daily and 1m agree on the last price');
 const r1 = await be.placeOrder({ symbol: 1, side: 'LONG', kind: 'MARKET', qty: 0.5 });
@@ -400,7 +400,8 @@ await be.replayAction({ symbol: 1, action: 'stop' });
   // simulated backend: the replay re-anchors at the same time on the new timeframe
   const b = new OT.LocalBackend({ autoTick: false, nowSec: 1797700000 });
   const st = await b.replayAction({ symbol: 1, action: 'start', tf: '1w', index: 0 });
-  const jumped = await b.replayAction({ symbol: 1, action: 'seek', index: Math.floor(st.len * 0.97) });
+  // Three weekly bars back: inside the 30-day minute history, so the 1h replay can reach it.
+  const jumped = await b.replayAction({ symbol: 1, action: 'seek', index: st.len - 3 });
   const sw = await b.replayAction({ symbol: 1, action: 'tf', tf: '1h' });
   assert.equal(sw.tf, '1h', 'the replay timeframe follows the chart timeframe');
   assert.ok(Math.abs(sw.time - jumped.time) <= 3600, 'the replay stays at the same point in time');

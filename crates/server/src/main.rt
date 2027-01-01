@@ -37,10 +37,10 @@ const TERMINAL_HTML: &str = include_str!("assets/terminal.html");
 
 /// One-minute history kept in memory: 30 days.
 const HISTORY_MINUTES: usize = 30 * 1_440;
-/// Daily history before the one-minute window: about two years.
-const DAILY_DAYS: usize = 700;
-/// Most daily bars kept before the one-minute window (about three years).
-const MAX_DAILY_BARS: usize = 1_100;
+/// Daily history before the one-minute window: about ten years, so 1w has about 500 candles.
+const DAILY_DAYS: usize = 3_650;
+/// Most daily bars kept before the one-minute window (about ten years).
+const MAX_DAILY_BARS: usize = 3_700;
 const TICK_MS: u64 = 500;
 const MAX_EVENTS: usize = 200;
 /// Most HTTP connections served at once, live streams included.

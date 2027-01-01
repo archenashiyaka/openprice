@@ -4,7 +4,7 @@
 
 **A lightweight, self-hosted, open-source alternative to TradingView — a fork of [OpenTick](https://github.com/RitOnchain/opentick), written in Anthropic's [Rattle](https://github.com/anthropics/rattle).**
 
-The whole terminal UI is **130 KB**, 30 days of live data for 4 markets takes **about 8 MB of RAM**, and it has **0 dependencies**.
+The whole terminal UI is **130 KB**, 30 days of live data for 4 markets takes **about 9 MB of RAM**, and it has **0 dependencies**.
 8 timeframes · 8 indicators · 11 drawing tools · price alerts · bar replay · depth of market · paper trading.
 One native binary. No signup, no API keys.
 
@@ -24,7 +24,7 @@ One native binary. No signup, no API keys.
 | | |
 |---|---|
 | Terminal UI, chart engine included | **130 KB**, one HTML file compiled into the binary |
-| Market data in memory | **about 8 MB** for 4 markets: 30 days of 1-minute candles plus 2 years of daily |
+| Market data in memory | **about 9 MB** for 4 markets: 30 days of 1-minute candles plus 10 years of daily |
 | Runtime dependencies | **0**: no npm, no CDN, no framework, no database |
 | Install steps for users of the binary | **1**: copy one file and run it |
 | Docker image | **`FROM scratch`**: the binary and nothing else |
@@ -33,7 +33,7 @@ One native binary. No signup, no API keys.
 
 ## Why OpenPrice
 
-- **Tiny.** The whole terminal UI, chart engine included, is a single ~130 KB HTML file compiled into the binary. Live market state for four symbols is about 8 MB of RAM (30 days of one-minute candles plus two years of daily candles).
+- **Tiny.** The whole terminal UI, chart engine included, is a single ~130 KB HTML file compiled into the binary. Live market state for four symbols is about 9 MB of RAM (30 days of one-minute candles plus ten years of daily candles).
 - **No dependencies.** No npm, no CDN, no framework, no database. Rattle has no package manager, so the server uses only Rattle's own standard library.
 - **Fast.** In the upstream OpenTick benchmarks, the Rattle build ran about 10× faster than Rust on a 32 GB x86-64 Linux machine.
 - **Checked by a machine.** Rattle proves the code memory-safe down to the x86-64 executable, and the core domain types carry `requires` / `ensures` contracts checked by the AnTT proof assistant.

@@ -466,7 +466,9 @@
 
   // ---------- the local backend: same API as the server ----------
   const HISTORY_MINUTES = 30 * 1440;
-  const DAILY_DAYS = 700;
+  // Ten years of daily bars: enough for the 1w timeframe to show about 500 candles,
+  // like the other timeframes (700 days gave only about 100 weekly candles).
+  const DAILY_DAYS = 3650;
 
   // ---------- request checks shared by the in-browser backends (the same rules as the server) ----------
   const KINDS = ['MARKET', 'LIMIT', 'STOP', 'STOP_LIMIT'];
