@@ -1,28 +1,25 @@
 <div align="center">
 
-# ◢ OpenTick
+# ◢ OpenPrice
 
-**A lightweight, self-hosted, open-source alternative to TradingView, written in Anthropic's [Rattle](https://github.com/anthropics/rattle).**
+**A lightweight, self-hosted, open-source alternative to TradingView — a fork of [OpenTick](https://github.com/RitOnchain/opentick), written in Anthropic's [Rattle](https://github.com/anthropics/rattle).**
 
-The whole terminal UI is **130 KB**, 30 days of live data for 4 markets takes **about 8 MB of RAM**, and it has **0 dependencies**.<br>
-8 timeframes · 8 indicators · 11 drawing tools · price alerts · bar replay · depth of market · paper trading.<br>
+The whole terminal UI is **130 KB**, 30 days of live data for 4 markets takes **about 8 MB of RAM**, and it has **0 dependencies**.
+8 timeframes · 8 indicators · 11 drawing tools · price alerts · bar replay · depth of market · paper trading.
 One native binary. No signup, no API keys.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-16c784)](LICENSE)
 [![Written in Rattle](https://img.shields.io/badge/written%20in-Rattle-d97757)](https://github.com/anthropics/rattle)
 [![Platform](https://img.shields.io/badge/platform-x86--64%20Linux-3b82f6)](#run-it-natively)
-[![CI](https://github.com/RitOnchain/opentick/actions/workflows/ci.yml/badge.svg)](https://github.com/RitOnchain/opentick/actions/workflows/ci.yml)
-[![Follow @RitOnchain on X](https://img.shields.io/badge/Follow-%40RitOnchain-000000?logo=x&logoColor=white)](https://x.com/intent/follow?screen_name=RitOnchain)
+[![CI](https://github.com/archenashiyaka/openprice/actions/workflows/ci.yml/badge.svg)](https://github.com/archenashiyaka/openprice/actions/workflows/ci.yml)
 
-**[▶ Live demo](https://ritonchain.github.io/opentick/)** · [Run it natively](#run-it-natively) · [API](#http-api) · [How it's built](#how-its-built) · **[Follow the creator](https://x.com/intent/follow?screen_name=RitOnchain)**
+**[▶ Live demo](https://ritonchain.github.io/opentick/)** · [Run it natively](#run-it-natively) · [API](#http-api) · [How it's built](#how-its-built)
 
-<img src="docs/screenshot.png" alt="OpenTick terminal: BTCUSD 15-minute candles with SMA, EMA, Fibonacci retracement and a trend line, RSI and MACD panes, a long position with its stop loss, and the order ticket" width="100%">
-
-<br/><a href="https://quants.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quants-explore-dark.png"><img alt="AI Trader Library, supported by quants.md. Explore now" src="assets/quants-explore-light.png" width="100%"></picture></a>
+<img src="docs/screenshot.png" alt="OpenPrice terminal: BTCUSD 15-minute candles with SMA, EMA, Fibonacci retracement and a trend line, RSI and MACD panes, a long position with its stop loss, and the order ticket" width="100%">
 
 </div>
 
-## OpenTick in numbers
+## OpenPrice in numbers
 
 | | |
 |---|---|
@@ -34,11 +31,11 @@ One native binary. No signup, no API keys.
 | Rattle source | **about 3,600 lines** in 9 crates and their tests |
 | Live demo | runs in your browser tab with **no server at all** |
 
-## Why OpenTick
+## Why OpenPrice
 
 - **Tiny.** The whole terminal UI, chart engine included, is a single ~130 KB HTML file compiled into the binary. Live market state for four symbols is about 8 MB of RAM (30 days of one-minute candles plus two years of daily candles).
 - **No dependencies.** No npm, no CDN, no framework, no database. Rattle has no package manager, so the server uses only Rattle's own standard library.
-- **Fast.** On the author's own 32 GB x86-64 Linux machine, the Rattle build ran about 10× faster than Rust.
+- **Fast.** In the upstream OpenTick benchmarks, the Rattle build ran about 10× faster than Rust on a 32 GB x86-64 Linux machine.
 - **Checked by a machine.** Rattle proves the code memory-safe down to the x86-64 executable, and the core domain types carry `requires` / `ensures` contracts checked by the AnTT proof assistant.
 - **Yours.** It runs on your machine. Your drawings and settings stay in your browser.
 
@@ -60,7 +57,9 @@ The live demo uses real Binance prices. The native binary uses a built-in, repro
 
 ## Try it in your browser
 
-Open the **[live demo](https://ritonchain.github.io/opentick/)**. GitHub Pages can't run a native binary, so the page runs [`web/engine.js`](web/engine.js) instead: a line-for-line JavaScript port of the Rattle crates that answers the same API inside your tab.
+Open the **[live demo](https://ritonchain.github.io/opentick/)** (the upstream demo). GitHub Pages can't run a native binary, so the page runs [`web/engine.js`](web/engine.js) instead: a line-for-line JavaScript port of the Rattle crates that answers the same API inside your tab.
+
+To serve the demo from your own fork instead, enable GitHub Pages on this repository with the `docs/` folder as the source — `docs/index.html` is the same demo, built from the same sources.
 
 The demo shows **real BTC, ETH, SOL and XRP prices** (against USDT): candles, live trades, best bid and ask, and the order book come from Binance's free public market data, which needs no API key. Your browser connects to Binance directly, so the demo has no server and costs nothing to run. Trading is always paper trading. If Binance can't be reached from your network, the demo switches to simulated prices. The badge at the top right always says which you're seeing: `LIVE · BINANCE DATA`, `DEMO · SIMULATED DATA` or `LIVE · NATIVE SERVER`. If the Binance stream goes quiet for 15 seconds, the badge shows `LIVE · RECONNECTING…`, prices stop moving your paper account until data flows again, and the stream reconnects on its own.
 
@@ -74,13 +73,15 @@ git clone https://github.com/anthropics/rattle.git
 (cd rattle/antt && rustup target add x86_64-unknown-linux-musl)
 (cd rattle/rattle && ./bootstrap.sh)          # once: 4-6 hours, 32 GiB
 
-# 2. OpenTick
-git clone https://github.com/RitOnchain/opentick.git
-cd opentick
+# 2. OpenPrice
+git clone https://github.com/archenashiyaka/openprice.git
+cd openprice
 bazel run //crates/server:opentick            # builds, checks the proofs, and starts the server
 ```
 
 Open **http://127.0.0.1:8080**.
+
+The binary, environment variables and HTTP header keep the upstream `OpenTick` / `OPENTICK_*` names; only the repository and project name change in this fork.
 
 | Setting | Default | |
 |---|---|---|
@@ -184,19 +185,11 @@ curl -X POST -H "X-OpenTick: 1" "http://127.0.0.1:8080/api/orders?symbol=1&side=
 
 ## Disclaimer
 
-OpenTick is a charting and paper-trading tool. The live demo shows real market prices from Binance's public data; the native binary's market data is generated. Every trade is simulated. Nothing here is financial advice.
+OpenPrice is a charting and paper-trading tool. The live demo shows real market prices from Binance's public data; the native binary's market data is generated. Every trade is simulated. Nothing here is financial advice.
 
-## Creator
+## Credit
 
-<a href="https://x.com/intent/follow?screen_name=RitOnchain"><img src="docs/creator.png" width="88" align="left" alt="RitOnchain" style="border-radius:50%;margin-right:16px"></a>
-
-OpenTick is built by **[@RitOnchain](https://x.com/RitOnchain)**: open-source AI and trading tools, written up so anyone can follow along.
-
-**[Follow @RitOnchain on X →](https://x.com/intent/follow?screen_name=RitOnchain)**
-
-If OpenTick is useful to you, a ⭐ on this repo helps others find it.
-
-<br clear="left">
+OpenPrice is a fork of **[OpenTick](https://github.com/RitOnchain/opentick)**, created by **[@RitOnchain](https://x.com/RitOnchain)**. All credit for the original design, code, documentation and demo goes to the original author. This fork keeps the upstream MIT license.
 
 ## License
 
