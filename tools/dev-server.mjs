@@ -12,7 +12,10 @@ import path from 'node:path';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OT = createRequire(import.meta.url)(path.join(root, 'web', 'engine.js'));
-const be = new OT.LocalBackend();
+// The same rule as the page's connect(): real Binance prices when they are reachable,
+// the simulated backend otherwise (so the chart matches the exchange, as in the live demo).
+let be;
+try { be = await OT.LiveBackend.create(); } catch (_) { be = new OT.LocalBackend(); }
 const port = Number(process.argv[2] || process.env.OPENTICK_PORT || 8080);
 const page = () => readFileSync(path.join(root, 'web', 'terminal.src.html'), 'utf8')
   .replace('<script>/*ENGINE*/</script>', `<script>${readFileSync(path.join(root, 'web', 'engine.js'), 'utf8')}</script>`);
@@ -84,4 +87,4 @@ http.createServer(async (req, res) => {
   } catch (e) {
     fail(res, 400, e.message);
   }
-}).listen(port, '127.0.0.1', () => console.log(`OpenTick dev server (UI work only) on http://127.0.0.1:${port}\nBuilt by @RitOnchain: ${'https://x.com/intent/follow?screen_name=RitOnchain'}`));
+}).listen(port, '127.0.0.1', () => console.log(`OpenTick dev server on http://127.0.0.1:${port} (${be.source === 'binance' ? 'live Binance data' : 'simulated data'})\nBuilt by @RitOnchain: ${'https://x.com/intent/follow?screen_name=RitOnchain'}`));
